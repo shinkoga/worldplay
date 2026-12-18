@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>WORLDPLAY | One World. Millions of Players.</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#243650;--text:#edf5ff;--muted:#91a4bf;--cyan:#54d9f4;--violet:#9b8cff;--green:#62e6b1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#17264b 0%,transparent 38%),radial-gradient(ellipse at 10% 35%,#102c3b 0%,transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 24px}
+header{height:76px;border-bottom:1px solid #1c2a40;background:#080d18d9;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.14em;font-size:19px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07101c;font-weight:1000;box-shadow:0 0 25px #54d9f455}
+.navright{display:flex;gap:10px;align-items:center}.lang,.login{border:1px solid var(--line);background:#101a2b;color:var(--text);border-radius:10px;padding:9px 12px}.login{background:linear-gradient(100deg,#1cbbd2,#8877ff);border:0;color:#06101b;font-weight:800}
+.hero{padding:70px 0 38px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.2em}.hero h1{font-size:clamp(42px,6vw,72px);line-height:.98;margin:17px 0 20px;letter-spacing:-.055em}.gradient{background:linear-gradient(90deg,#fff,var(--cyan),#a99aff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:550px}.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.primary,.secondary{border-radius:12px;padding:14px 19px;font-weight:850;border:0}.primary{background:linear-gradient(100deg,var(--cyan),var(--violet));color:#07101b;box-shadow:0 10px 35px #5bd8ed2b}.secondary{background:#101a2b;color:var(--text);border:1px solid var(--line)}
+.globe-card{min-height:300px;border:1px solid #28415e;border-radius:24px;background:linear-gradient(145deg,#14253caa,#0b1323ee);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 25px 90px #0007}.globe{width:220px;height:220px;border-radius:50%;border:1px solid #54d9f488;box-shadow:inset -25px -15px 50px #54d9f422,0 0 55px #54d9f433;position:relative;background:radial-gradient(circle at 35% 30%,#4dd9f533,transparent 35%),repeating-linear-gradient(0deg,transparent 0 21px,#54d9f422 22px 23px),repeating-linear-gradient(90deg,transparent 0 21px,#54d9f422 22px 23px);transform:rotate(-18deg)}
+.globe:before,.globe:after{content:"";position:absolute;inset:12px 48px;border:1px solid #54d9f455;border-radius:50%}.globe:after{inset:0 28px;border-color:#a99aff55}.orbit{position:absolute;width:290px;height:95px;border:1px solid #9b8cff88;border-radius:50%;transform:rotate(-25deg)}.orbit:after{content:"";position:absolute;width:9px;height:9px;background:var(--cyan);border-radius:50%;top:13px;right:45px;box-shadow:0 0 18px var(--cyan)}.float{position:absolute;background:#0c1729dd;border:1px solid #2a4566;border-radius:12px;padding:10px 13px;font-size:12px;color:#bcd0e9}.f1{top:24px;left:20px}.f2{bottom:28px;right:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 58px}.stat{background:#0e1829;border:1px solid var(--line);padding:17px;border-radius:15px}.stat b{font-size:23px;display:block}.stat span{color:var(--muted);font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.sectionhead h2{font-size:25px;margin:0}.sectionhead p{color:var(--muted);margin:6px 0 0;font-size:13px}
+.game-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:15px}.game{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#14243a,#0c1525);padding:20px;min-height:190px;position:relative;overflow:hidden}.game.featured{background:radial-gradient(ellipse at 85% 15%,#24516a 0%,transparent 45%),linear-gradient(145deg,#142b43,#0c1525);border-color:#34728a}.game .tag{font-size:10px;color:var(--cyan);letter-spacing:.13em;font-weight:900}.game h3{font-size:21px;margin:14px 0 8px}.game p{color:var(--muted);font-size:13px;line-height:1.5;max-width:290px}.game button{margin-top:12px;background:#1b344b;border:1px solid #31516e;color:#dff8ff;border-radius:9px;padding:9px 12px;font-weight:750}.game .emoji{position:absolute;right:17px;bottom:14px;font-size:48px;opacity:.8}
+.play{margin:54px 0 65px;border:1px solid #2b4664;border-radius:22px;background:linear-gradient(135deg,#101d31,#0b1424);padding:25px}.playtop{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.play h2{margin:0;font-size:25px}.pill{font-size:11px;color:var(--green);border:1px solid #28634f;background:#12352d;padding:6px 10px;border-radius:30px}.play p{color:var(--muted);font-size:13px}.countries{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.country{border:1px solid var(--line);background:#101c2e;color:var(--text);padding:14px;border-radius:12px;text-align:left;transition:.2s}.country:hover{border-color:var(--cyan);transform:translateY(-2px)}.country.selected{border-color:var(--cyan);background:#123044;box-shadow:0 0 0 1px #54d9f455}.flag{font-size:25px;display:block;margin-bottom:8px}.country small{display:block;color:var(--muted);margin-top:4px}.vote-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}.notice{color:var(--muted);font-size:12px;line-height:1.5}.result{display:none;margin-top:15px;padding:13px;border-radius:11px;background:#102d2a;border:1px solid #28634f;color:#b9ffe7;font-size:13px}
+footer{border-top:1px solid #1c2a40;padding:28px 0 40px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:#000a;z-index:10;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{max-width:420px;width:100%;padding:25px;border-radius:18px;background:#101b2e;border:1px solid #35516f}.modalbox h3{margin-top:0}.modalbox input{width:100%;padding:12px;border-radius:9px;background:#091221;border:1px solid var(--line);color:white;margin:7px 0 14px}.close{float:right;background:none;color:var(--muted);border:0;font-size:20px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.globe-card{min-height:260px}.game-grid{grid-template-columns:1fr 1fr}.game.featured{grid-column:1/-1}.countries{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.wrap{padding:0 16px}.hero h1{font-size:48px}.stats{gap:7px}.stat{padding:12px}.stat b{font-size:18px}.game-grid{grid-template-columns:1fr}.game.featured{grid-column:auto}.navright{gap:6px}.login,.lang{padding:8px}.brand{font-size:16px}.play{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><div class="logo">W</div> WORLDPLAY</div>
+  <div class="navright"><button class="lang" id="langBtn">日本語 / EN</button><button class="login" id="loginBtn" data-i18n="join">JOIN FREE</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+ <div>
+  <div class="eyebrow" data-i18n="eyebrow">THE WORLD IS YOUR PLAYGROUND</div>
+  <h1><span data-i18n="hero1">ONE WORLD.</span><br><span class="gradient" data-i18n="hero2">MILLIONS OF PLAYERS.</span></h1>
+  <p data-i18n="intro">Play global games, make your choice, and watch the world decide. No download. No borders. Just play.</p>
+  <div class="cta"><button class="primary" onclick="document.getElementById('survivor').scrollIntoView({behavior:'smooth'})" data-i18n="playNow">PLAY NOW ↗</button><button class="secondary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})" data-i18n="explore">EXPLORE GAMES</button></div>
+ </div>
+ <div class="globe-card"><div class="float f1">● LIVE GLOBAL PLAY</div><div class="globe"></div><div class="orbit"></div><div class="float f2">🌐 ONE PLANET · MANY VOICES</div></div>
+</section>
+<section class="stats">
+ <div class="stat"><b>🌍 190+</b><span data-i18n="countries">COUNTRIES TO EXPLORE</span></div>
+ <div class="stat"><b>∞</b><span data-i18n="possibilities">POSSIBILITIES TO PLAY</span></div>
+ <div class="stat"><b>01</b><span data-i18n="account">ACCOUNT OPTIONAL</span></div>
+</section>
+<section id="games">
+ <div class="sectionhead"><div><h2 data-i18n="gamesTitle">Choose your arena</h2><p data-i18n="gamesSub">A growing universe of community-powered games.</p></div></div>
+ <div class="game-grid">
+  <article class="game featured"><div class="tag">WORLDPLAY ORIGINAL · 01</div><h3>WORLD SURVIVOR</h3><p data-i18n="survivorDesc">A global country challenge. Cast your vote and follow the evolving leaderboard.</p><button onclick="document.getElementById('survivor').scrollIntoView({behavior:'smooth'})" data-i18n="enterArena">ENTER ARENA ↗</button><div class="emoji">🌍</div></article>
+  <article class="game"><div class="tag">COMING NEXT</div><h3>FOOD WARS</h3><p data-i18n="foodDesc">The world's favorite flavors face off.</p><button disabled>COMING SOON</button><div class="emoji">🍜</div></article>
+  <article class="game"><div class="tag">COMING NEXT</div><h3>ANIMAL KINGDOM</h3><p data-i18n="animalDesc">The ultimate crowd-favorite creature showdown.</p><button disabled>COMING SOON</button><div class="emoji">🐾</div></article>
+ </div>
+</section>
+<section class="play" id="survivor">
+ <div class="playtop"><div><div class="eyebrow">WORLDPLAY ORIGINAL · 01</div><h2>🌍 WORLD SURVIVOR</h2></div><span class="pill" data-i18n="demo">DEMO ROUND</span></div>
+ <p data-i18n="votePrompt">Choose the country you think the global community will vote to eliminate next.</p>
+ <div class="countries" id="countries">
+  <button class="country" data-country="Japan"><span class="flag">🇯🇵</span>Japan<small>Asia</small></button>
+  <button class="country" data-country="Brazil"><span class="flag">🇧🇷</span>Brazil<small>South America</small></button>
+  <button class="country" data-country="Canada"><span class="flag">🇨🇦</span>Canada<small>North America</small></button>
+  <button class="country" data-country="Italy"><span class="flag">🇮🇹</span>Italy<small>Europe</small></button>
+  <button class="country" data-country="Kenya"><span class="flag">🇰🇪</span>Kenya<small>Africa</small></button>
+  <button class="country" data-country="India"><span class="flag">🇮🇳</span>India<small>Asia</small></button>
+  <button class="country" data-country="Australia"><span class="flag">🇦🇺</span>Australia<small>Oceania</small></button>
+  <button class="country" data-country="Mexico"><span class="flag">🇲🇽</span>Mexico<small>North America</small></button>
+ </div>
+ <div class="vote-row"><span class="notice" data-i18n="demoNotice">Prototype only: your selection is stored in this browser. It is not a global vote yet.</span><button class="primary" id="voteBtn" disabled data-i18n="submitVote">SUBMIT VOTE</button></div>
+ <div class="result" id="result" role="status"></div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><b style="color:#eaf5ff;letter-spacing:.15em">WORLDPLAY</b><br><span data-i18n="tagline">One World. Millions of Players.</span></div><div>© 2026 WORLDPLAY · <span data-i18n="prototype">Prototype concept. Not a live global voting service.</span></div></div></footer>
+<div class="modal" id="modal"><div class="modalbox"><button class="close" id="closeModal">×</button><h3 data-i18n="createAccount">Create your WORLDPLAY account</h3><p class="notice" data-i18n="accountLater">Account creation will be connected in the next development phase.</p><label>Email</label><input type="email" placeholder="you@example.com" disabled><button class="primary" style="width:100%" disabled data-i18n="comingSoon">COMING SOON</button></div></div>
+<script>
+const translations={
+en:{join:"JOIN FREE",eyebrow:"THE WORLD IS YOUR PLAYGROUND",hero1:"ONE WORLD.",hero2:"MILLIONS OF PLAYERS.",intro:"Play global games, make your choice, and watch the world decide. No download. No borders. Just play.",playNow:"PLAY NOW ↗",explore:"EXPLORE GAMES",countries:"COUNTRIES TO EXPLORE",possibilities:"POSSIBILITIES TO PLAY",account:"ACCOUNT OPTIONAL",gamesTitle:"Choose your arena",gamesSub:"A growing universe of community-powered games.",survivorDesc:"A global country challenge. Cast your vote and follow the evolving leaderboard.",enterArena:"ENTER ARENA ↗",foodDesc:"The world's favorite flavors face off.",animalDesc:"The ultimate crowd-favorite creature showdown.",demo:"DEMO ROUND",votePrompt:"Choose the country you think the global community will vote to eliminate next.",demoNotice:"Prototype only: your selection is stored in this browser. It is not a global vote yet.",submitVote:"SUBMIT VOTE",tagline:"One World. Millions of Players.",prototype:"Prototype concept. Not a live global voting service.",createAccount:"Create your WORLDPLAY account",accountLater:"Account creation will be connected in the next development phase.",comingSoon:"COMING SOON",selected:"Selected",thanks:"Demo vote saved for {country}. Global voting will be enabled after the shared database is connected."},
+ja:{join:"無料で参加",eyebrow:"世界が、あなたの遊び場になる",hero1:"ひとつの世界。",hero2:"無限のプレイヤー。",intro:"世界規模のゲームに参加し、自分の選択で世界の結果を動かそう。アプリ不要、国境なし。遊び方は自由。",playNow:"今すぐ遊ぶ ↗",explore:"ゲームを探す",countries:"参加できる国・地域",possibilities:"広がるゲームの可能性",account:"登録は任意",gamesTitle:"好きなアリーナを選ぼう",gamesSub:"世界中の参加者と楽しむゲームが増えていく。",survivorDesc:"国をテーマにした世界規模のチャレンジ。投票してランキングの変化を見届けよう。",enterArena:"ゲームに参加 ↗",foodDesc:"世界で愛される料理が対決。",animalDesc:"みんなが好きな動物を決める世界大会。",demo:"デモラウンド",votePrompt:"世界の参加者が次に選ぶと思う国を選んでください。",demoNotice:"試作品です。選択内容はこのブラウザ内に保存されます。まだ世界共通の投票ではありません。",submitVote:"投票する",tagline:"ひとつの世界。無限のプレイヤー。",prototype:"試作品です。世界共通の投票サービスではありません。",createAccount:"WORLDPLAYアカウントを作成",accountLater:"アカウント機能は次の開発段階で接続します。",comingSoon:"準備中",selected:"選択中",thanks:"{country}を選択しました。共有データベース接続後に世界共通投票を開始します。"}
+};
+let lang="en",selected=null;
+const $=id=>document.getElementById(id);
+function setLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(translations[lang][k])el.textContent=translations[lang][k]});$("langBtn").textContent=lang==="en"?"日本語 / EN":"EN / 日本語";$("voteBtn").textContent=translations[lang].submitVote}
+$("langBtn").onclick=()=>{lang=lang==="en"?"ja":"en";setLang()};
+document.querySelectorAll(".country").forEach(btn=>btn.onclick=()=>{document.querySelectorAll(".country").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");selected=btn.dataset.country;$("voteBtn").disabled=false});
+$("voteBtn").onclick=()=>{if(!selected)return;localStorage.setItem("worldplay_demo_vote",selected);const msg=translations[lang].thanks.replace("{country}",selected);$("result").textContent=msg;$("result").style.display="block";$("voteBtn").disabled=true};
+$("loginBtn").onclick=()=>$("modal").classList.add("show");$("closeModal").onclick=()=>$("modal").classList.remove("show");$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("show")};
+setLang();
+</script>
+</body></html>
